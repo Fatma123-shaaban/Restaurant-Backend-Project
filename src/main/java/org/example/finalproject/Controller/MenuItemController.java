@@ -36,7 +36,7 @@ public class MenuItemController {
     }
 
     @PostMapping
-    public ResponseEntity<MenuItemResponse> createMenuItem(@Valid MenuItemRequest request){
+    public ResponseEntity<MenuItemResponse> createMenuItem(@Valid @RequestBody MenuItemRequest request){
 
         return ResponseEntity.status(HttpStatus.CREATED).body(menuItemService.createMenuItem(request));
     }

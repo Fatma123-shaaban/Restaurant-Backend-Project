@@ -3,9 +3,10 @@ package org.example.finalproject.Services;
 import lombok.AllArgsConstructor;
 import org.example.finalproject.Dto.request.CategoryRequest;
 import org.example.finalproject.Dto.response.CategoryResponse;
-import org.example.finalproject.models.Category;
-import org.example.finalproject.exeption.ResourceNotFoundException;
 import org.example.finalproject.Repository.CategoryRepository;
+import org.example.finalproject.exeption.DuplicateResourceException;
+import org.example.finalproject.exeption.ResourceNotFoundException;
+import org.example.finalproject.models.Category;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -30,7 +31,9 @@ public class CategoryService {
 
 
     public CategoryResponse createCategory(CategoryRequest request){
-
+        if(categoryRepository.existsByName(request.getName())){
+            throw new DuplicateResourceException("Category name already exists");
+        }
         Category category=new Category();
 
         category.setName(request.getName());

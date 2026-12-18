@@ -45,7 +45,7 @@ public class OrderController {
     }
 
     @PostMapping("/{id}/items")
-    public ResponseEntity<Void> addItemToOrder(@PathVariable Long id, @Valid OrderItemRequest request){
+    public ResponseEntity<Void> addItemToOrder(@PathVariable Long id, @Valid @RequestBody OrderItemRequest request){
 
         orderService.addItemToOrder(id,request);
 
@@ -56,7 +56,7 @@ public class OrderController {
 
 
     @PutMapping("/{id}/status")
-    public ResponseEntity<Void> updateOrderStatus(@PathVariable Long id, @Valid OrderStatusRequest request){
+    public ResponseEntity<Void> updateOrderStatus(@PathVariable Long id, @Valid @RequestBody OrderStatusRequest request){
 
         orderService.updateOrderStatus(id, request);
 
